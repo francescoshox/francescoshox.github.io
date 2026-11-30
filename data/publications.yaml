@@ -8,9 +8,9 @@
 - id: serf
   title: "Simple Endpoint Reward Finetuning"
   authors: ["Romeo Passaro*", "Francesco M. Ruscio*", "Ishan Nath*", "Jeongjae Lee", "Michael M. Bronstein", "Avishek Joey Bose", "Alexander Tong"]
-  venue: "Preprint"
+  venue: ""
   year: 2026
-  tag: "Poster"
+  tag: "Preprint"
   highlight: true
   highlight_order: 2
   media:

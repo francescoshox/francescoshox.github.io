@@ -64,7 +64,7 @@
         {{ partial "pub-links.html" . }}
       </div>
       <div class="meta">
-        <span class="venue">{{ .venue }}</span>
+        {{ with .venue }}<span class="venue">{{ . }}</span>{{ end }}
         {{ partial "badge.html" .tag }}
       </div>
     </article>
