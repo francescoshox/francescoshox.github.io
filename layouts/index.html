@@ -34,7 +34,7 @@
         {{ $url := (index .links 0).url }}
         <a class="feat" href="{{ $url }}" target="_blank" rel="noopener">
           <span class="thumb">
-            {{ if eq .media.type "image" }}<img src="{{ .media.src | relURL }}" alt="" loading="lazy">{{ end }}
+            {{ with .media.thumb }}<img src="{{ . | relURL }}" alt="" loading="lazy">{{ else }}{{ if eq .media.type "image" }}<img src="{{ .media.src | relURL }}" alt="" loading="lazy">{{ end }}{{ end }}
           </span>
           <span class="ft">
             {{ partial "badge.html" .tag }}

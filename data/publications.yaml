@@ -42,6 +42,8 @@
   media:
     type: image
     src: "media/nfm-consistency.gif"
+    thumb: "media/nfm-molecule.webp"
+    thumb_alt: "Alanine dipeptide vibrating during molecular dynamics."
     alt: "Animation: pointwise consistency of normalizing flow maps, followed by distributional consistency."
   tldr: "Exactly invertible flow maps: few-step generation with exact likelihoods, trained through pointwise and distributional consistency."
   links:
