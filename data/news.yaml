@@ -1,22 +1,25 @@
-# News, newest first. Text is Markdown.
-# featured: <publication id> turns the item into the highlighted entry at the top of the "Latest" box.
-# The "Latest" box shows the featured item plus the 3 newest other items; the full list is on the homepage below Research highlights.
+# News, newest first. Text is Markdown; write [[oral]] to insert the Oral badge.
+# emoji: optional, shown in front of the item.
+# featured: <publication id> makes the item the highlighted entry at the top of the "Latest" box.
+# The "Latest" box shows the featured item plus the next 3 items; the full list is on the homepage.
 
 - date: "Nov 2026"
-  text: "**Simple Endpoint Reward Finetuning** is on [arXiv](https://arxiv.org/abs/2611.36026)."
+  emoji: "📄"
+  text: "**Simple Endpoint Reward Finetuning** is out on [arXiv](https://arxiv.org/abs/2611.36026), with [code](https://github.com/francescoshox/simple-endpoint-reward-finetuning)."
 
 - date: "Oct 2026"
-  text: "**Normalizing Flow Maps** is an **oral** at the NeurIPS 2026 STODY workshop."
+  emoji: "🎤"
+  text: "**Normalizing Flow Maps** is an [[oral]] at the [NeurIPS 2026 STODY](https://neurips.cc/virtual/2026/170260) workshop."
   featured: nfm
 
 - date: "Oct 2026"
-  text: "**Normalizing Flow Maps** is on [arXiv](https://arxiv.org/abs/2610.22711)."
+  emoji: "📄"
+  text: "**Normalizing Flow Maps** is out on [arXiv](https://arxiv.org/abs/2610.22711). Read the [blog post](https://the-bose-lab.github.io/normalizing-flow-maps/)."
 
 - date: "Jun 2026"
-  text: "**Low-Pass Flow Matching** is on [arXiv](https://arxiv.org/abs/2606.02177), after a poster at the ICLR 2026 DeLTa workshop."
+  emoji: "🌌"
+  text: "**Low-Pass Flow Matching** is out on [arXiv](https://arxiv.org/abs/2606.02177), after a poster at ICLR 2026 DeLTa."
 
 - date: "Feb 2026"
-  text: "Started my PhD at **AITHYRA** and **Imperial College London**, supervised by Michael Bronstein and Joey Bose."
-
-- date: "Sep 2025"
-  text: "Joined the **Max Planck Institute for Intelligent Systems** and **ELLIS Institute Tübingen** as a research intern with Konstantin Rusch."
+  emoji: "🎓"
+  text: "Started my PhD at [AITHYRA](https://aithyra.at) and [Imperial College London](https://www.imperial.ac.uk), supervised by [Michael Bronstein](https://www.cs.ox.ac.uk/people/michael.bronstein/) and [Joey Bose](https://joeybose.github.io)."

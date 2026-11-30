@@ -1,0 +1,4 @@
+{{/* One news item: optional emoji, Markdown text, and [[oral]] replaced by the Oral badge. */}}
+{{- $oral := partial "badge.html" "Oral" -}}
+{{- with .emoji }}<span class="emo" aria-hidden="true">{{ . }}</span>{{ end -}}
+<span class="ntext">{{ replace (.text | markdownify) "[[oral]]" $oral | safeHTML }}</span>

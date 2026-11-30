@@ -1,13 +1,10 @@
-{{/* Renders an author list. Own name in bold; a trailing "*" marks equal contribution. Returns the list plus a footnote when needed. */}}
+{{/* Renders an author list. Own name in bold; a trailing "*" marks equal contribution (explained on the Publications page). */}}
 {{- $me := site.Params.name -}}
-{{- $eq := false -}}
 <p class="authors">
 {{- range $i, $a := .authors -}}
   {{- if $i }}, {{ end -}}
   {{- $star := strings.HasSuffix $a "*" -}}
   {{- $n := strings.TrimSuffix "*" $a -}}
-  {{- if $star }}{{ $eq = true }}{{ end -}}
   {{- if eq $n $me -}}<strong>{{ $n }}</strong>{{- else -}}{{ $n }}{{- end -}}{{- if $star -}}<sup>*</sup>{{- end -}}
 {{- end -}}
-{{- if $eq }}<span class="eq"><sup>*</sup>Equal contribution</span>{{ end -}}
 </p>

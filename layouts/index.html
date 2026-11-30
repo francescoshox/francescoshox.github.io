@@ -46,7 +46,7 @@
     {{ end }}
     <ul class="nlist">
       {{ range first 3 (where $news "featured" "==" nil) }}
-        <li><time>{{ .date }}</time><span>{{ .text | markdownify }}</span></li>
+        <li><time>{{ .date }}</time><span>{{ partial "news-text.html" . }}</span></li>
       {{ end }}
     </ul>
   </aside>
@@ -56,13 +56,7 @@
   <div class="shead"><h2 id="hl-h">Research highlights</h2><a href="{{ "/publications/" | relURL }}">All publications →</a></div>
   {{ range sort (where $pubs "highlight" true) "highlight_order" }}
     <article class="hl">
-      <div class="fig">
-        {{ if eq .media.type "image" }}
-          <img src="{{ .media.src | relURL }}" alt="{{ .media.alt }}" loading="lazy">
-        {{ else if eq .media.type "serf" }}
-          {{ partial "serf-figure.html" . }}
-        {{ end }}
-      </div>
+      <div class="fig">{{ partial "pub-figure.html" . }}</div>
       <div class="body">
         <h3><a href="{{ (index .links 0).url }}" target="_blank" rel="noopener">{{ .title }}</a></h3>
         {{ partial "authors.html" . }}
@@ -71,7 +65,6 @@
       </div>
       <div class="meta">
         <span class="venue">{{ .venue }}</span>
-        {{ with .venue_detail }}<span class="vdetail">{{ . }}</span>{{ end }}
         {{ partial "badge.html" .tag }}
       </div>
     </article>
@@ -82,7 +75,7 @@
   <div class="shead"><h2 id="news-h">News</h2></div>
   <ul class="newsall">
     {{ range $news }}
-      <li><time>{{ .date }}</time><span>{{ .text | markdownify }}</span></li>
+      <li><time>{{ .date }}</time><span>{{ partial "news-text.html" . }}</span></li>
     {{ end }}
   </ul>
 </section>

@@ -1,15 +1,14 @@
 # Publications, newest first.
 # - authors: put a "*" after a name for equal contribution (e.g. "Francesco M. Ruscio*").
-# - tag: Oral | Spotlight | Poster | Preprint (Oral and Spotlight get the filled badge).
+# - tag: Oral | Spotlight | Poster | Preprint (Oral and Spotlight get the highlighted badge).
 # - highlight: true shows the paper in "Research highlights" on the homepage (order = highlight_order).
-# - media: what to show next to a highlight. type: image (src) or serf (the animated SERF figure).
-# - tldr: one-line takeaway. Leave empty to hide it.
+# - media: the figure shown next to the paper. type: image (src) or serf (the animated SERF figure).
+# - tldr: one-line takeaway (drafts below: edit them freely). Leave empty to hide it.
 
 - id: serf
   title: "Simple Endpoint Reward Finetuning"
   authors: ["Romeo Passaro*", "Francesco M. Ruscio*", "Ishan Nath*", "Jeongjae Lee", "Michael M. Bronstein", "Avishek Joey Bose", "Alexander Tong"]
   venue: "Preprint"
-  venue_detail: ""
   year: 2026
   tag: "Poster"
   highlight: true
@@ -17,7 +16,7 @@
   media:
     type: serf
     alt: "SERF samples a clean image, takes the reward gradient there, then re-noises the sample and regresses the velocity towards the reference velocity shifted by the reward gradient."
-  tldr: ""
+  tldr: "Reward fine-tuning without backpropagating through sampling: re-noise each generated sample and regress the velocity towards the reference velocity plus the endpoint reward gradient."
   links:
     - { name: "arXiv", url: "https://arxiv.org/abs/2611.36026" }
     - { name: "Code", url: "https://github.com/francescoshox/simple-endpoint-reward-finetuning" }
@@ -36,7 +35,6 @@
   title: "Normalizing Flow Maps"
   authors: ["Francesco M. Ruscio*", "Timothy James Hitge*", "Fred Zhangzhi Peng", "Danyal Rehman", "Zander W. Blasingame", "Nicholas M. Boffi", "Michael M. Bronstein", "Alexander Tong", "Avishek Joey Bose"]
   venue: "NeurIPS 2026 STODY"
-  venue_detail: "Workshop on AI for Stochastic Dynamics"
   year: 2026
   tag: "Oral"
   highlight: true
@@ -45,7 +43,7 @@
     type: image
     src: "media/nfm-consistency.gif"
     alt: "Animation: pointwise consistency of normalizing flow maps, followed by distributional consistency."
-  tldr: ""
+  tldr: "Exactly invertible flow maps: few-step generation with exact likelihoods, trained through pointwise and distributional consistency."
   links:
     - { name: "arXiv", url: "https://arxiv.org/abs/2610.22711" }
     - { name: "Blog", url: "https://the-bose-lab.github.io/normalizing-flow-maps/" }
@@ -65,11 +63,14 @@
   title: "Low-Pass Flow Matching"
   authors: ["Francesco M. Ruscio", "T. Konstantin Rusch"]
   venue: "ICLR 2026 DeLTa"
-  venue_detail: "Workshop"
   year: 2026
   tag: "Poster"
   highlight: false
-  tldr: ""
+  media:
+    type: image
+    src: "media/lpfm-fig1.png"
+    alt: "Training images and their radially averaged power spectral density for CIFAR-10, SOCOFing and Dead Leaves: power decays with frequency."
+  tldr: "Natural images have power that decays with frequency, so start flow matching from low-pass noise: same or better samples at a much lower sampling cost with adaptive solvers."
   links:
     - { name: "arXiv", url: "https://arxiv.org/abs/2606.02177" }
   bibtex: |

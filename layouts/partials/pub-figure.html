@@ -1,0 +1,8 @@
+{{/* The figure of a publication: an image/GIF, or the animated SERF figure. */}}
+{{- with .media -}}
+  {{- if eq .type "image" -}}
+    <img src="{{ .src | relURL }}" alt="{{ .alt }}" loading="lazy">
+  {{- else if eq .type "serf" -}}
+    {{ partial "serf-figure.html" . }}
+  {{- end -}}
+{{- end -}}

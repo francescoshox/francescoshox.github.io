@@ -2,7 +2,7 @@
 
 - date: "Dec 2026"
   title: "Normalizing Flow Maps"
-  event: "NeurIPS 2026, Workshop on AI for Stochastic Dynamics (STODY)"
+  event: "NeurIPS 2026 STODY"
   kind: "Oral"
   links:
     - { name: "Paper", url: "https://arxiv.org/abs/2610.22711" }

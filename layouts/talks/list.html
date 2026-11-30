@@ -16,5 +16,38 @@
     </li>
   {{ end }}
 </ul>
-{{ if hugo.IsServer }}<p class="todo">[Add more talks in data/talks.yaml.]</p>{{ end }}
+
+<figure class="canoe">
+  <svg viewBox="0 0 560 300" role="img" aria-labelledby="canoe-t">
+    <title id="canoe-t">Three people in hard hats paddling a canoe. One of them says: under construction.</title>
+    <g class="waves">
+      <path d="M-80 232 q20 -9 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0"/>
+      <path d="M-60 254 q20 -9 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0"/>
+      <path d="M-80 276 q20 -9 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0"/>
+    </g>
+    <g class="boat">
+      {{ range $i, $x := slice 190 280 370 }}
+        <g class="rower" style="--d: {{ mul $i 0.25 }}s">
+          <rect class="torso t{{ $i }}" x="{{ sub $x 16 }}" y="140" width="32" height="52" rx="14"/>
+          <circle class="head" cx="{{ $x }}" cy="122" r="15"/>
+          <path class="hat" d="M{{ sub $x 17 }} 119 A17 17 0 0 1 {{ add $x 17 }} 119 Z"/>
+          <path class="brim" d="M{{ sub $x 22 }} 119 H{{ add $x 22 }}"/>
+          <g class="paddle">
+            <path class="arm" d="M{{ add $x 8 }} 152 L{{ add $x 24 }} 166"/>
+            <path class="shaft" d="M{{ add $x 12 }} 146 L{{ add $x 42 }} 214"/>
+            <ellipse class="blade" cx="{{ add $x 45 }}" cy="223" rx="6.5" ry="14" transform="rotate(-24 {{ add $x 45 }} 223)"/>
+          </g>
+        </g>
+      {{ end }}
+      <path class="hull" d="M96 186 H464 C426 238 134 238 96 186 Z"/>
+      <path class="stripe" d="M118 198 C190 214 370 214 442 198"/>
+    </g>
+    <g class="bubble">
+      <rect x="318" y="18" width="214" height="58" rx="16"/>
+      <path d="M372 75 L364 101 L394 75"/>
+      <text x="425" y="54" text-anchor="middle">Under construction</text>
+    </g>
+  </svg>
+  <figcaption>More talks soon.</figcaption>
+</figure>
 {{ end }}

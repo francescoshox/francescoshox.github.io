@@ -2,11 +2,11 @@
 (function () {
   var root = document.documentElement;
 
-  // Theme: follow the system until the visitor picks one with the sun/moon button.
+  // Theme: light by default; the sun/moon button switches to dark and back, and the choice is remembered.
   var btn = document.getElementById("themeToggle");
   if (btn) {
     btn.addEventListener("click", function () {
-      var current = root.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      var current = root.dataset.theme === "dark" ? "dark" : "light";
       var next = current === "dark" ? "light" : "dark";
       root.dataset.theme = next;
       try { localStorage.setItem("theme", next); } catch (e) {}
