@@ -1,0 +1,26 @@
+{{ define "main" }}
+<header class="phead">
+  <h1>{{ .Title }}</h1>
+  <p>{{ .Description }}</p>
+</header>
+{{/* Merge local posts and posts hosted elsewhere, newest first. */}}
+{{ $items := slice }}
+{{ range .RegularPages }}
+  {{ $items = $items | append (dict "date" .Date "title" .Title "summary" .Summary "url" .RelPermalink "where" "") }}
+{{ end }}
+{{ range hugo.Data.blog }}
+  {{ $items = $items | append (dict "date" (time.AsTime .date) "title" .title "summary" .summary "url" .url "where" .where) }}
+{{ end }}
+<ul class="rows">
+  {{ range sort $items "date" "desc" }}
+    <li class="row">
+      <time>{{ .date.Format "Jan 2006" }}</time>
+      <div class="body">
+        <h3><a href="{{ .url }}"{{ if .where }} target="_blank" rel="noopener"{{ end }}>{{ .title }}</a>{{ if .where }} <span class="ext">↗</span>{{ end }}</h3>
+        {{ with .summary }}<p class="muted">{{ . }}</p>{{ end }}
+        {{ with .where }}<p class="where">On {{ . }}</p>{{ end }}
+      </div>
+    </li>
+  {{ end }}
+</ul>
+{{ end }}

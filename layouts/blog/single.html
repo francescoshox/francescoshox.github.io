@@ -1,0 +1,10 @@
+{{ define "main" }}
+<article class="post">
+  <header class="phead">
+    <p class="muted"><time>{{ .Date.Format "2 January 2006" }}</time> · {{ .ReadingTime }} min read</p>
+    <h1>{{ .Title }}</h1>
+  </header>
+  <div class="prose">{{ .Content }}</div>
+  <p class="back"><a href="{{ "/blog/" | relURL }}">← All posts</a></p>
+</article>
+{{ end }}

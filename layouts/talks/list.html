@@ -1,0 +1,20 @@
+{{ define "main" }}
+<header class="phead">
+  <h1>{{ .Title }}</h1>
+  <p>{{ .Description }}</p>
+</header>
+<ul class="rows">
+  {{ range hugo.Data.talks }}
+    <li class="row">
+      <time>{{ .date }}</time>
+      <div class="body">
+        <h3>{{ .title }}</h3>
+        <p class="muted">{{ .event }}</p>
+        {{ with .links }}<div class="plinks">{{ range . }}<a href="{{ .url }}" target="_blank" rel="noopener">{{ .name }}</a>{{ end }}</div>{{ end }}
+      </div>
+      <div class="meta">{{ partial "badge.html" .kind }}</div>
+    </li>
+  {{ end }}
+</ul>
+{{ if hugo.IsServer }}<p class="todo">[Add more talks in data/talks.yaml.]</p>{{ end }}
+{{ end }}

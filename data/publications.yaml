@@ -1,0 +1,84 @@
+# Publications, newest first.
+# - authors: put a "*" after a name for equal contribution (e.g. "Francesco M. Ruscio*").
+# - tag: Oral | Spotlight | Poster | Preprint (Oral and Spotlight get the filled badge).
+# - highlight: true shows the paper in "Research highlights" on the homepage (order = highlight_order).
+# - media: what to show next to a highlight. type: image (src) or serf (the animated SERF figure).
+# - tldr: one-line takeaway. Leave empty to hide it.
+
+- id: serf
+  title: "Simple Endpoint Reward Finetuning"
+  authors: ["Romeo Passaro*", "Francesco M. Ruscio*", "Ishan Nath*", "Jeongjae Lee", "Michael M. Bronstein", "Avishek Joey Bose", "Alexander Tong"]
+  venue: "Preprint"
+  venue_detail: ""
+  year: 2026
+  tag: "Poster"
+  highlight: true
+  highlight_order: 2
+  media:
+    type: serf
+    alt: "SERF samples a clean image, takes the reward gradient there, then re-noises the sample and regresses the velocity towards the reference velocity shifted by the reward gradient."
+  tldr: ""
+  links:
+    - { name: "arXiv", url: "https://arxiv.org/abs/2611.36026" }
+    - { name: "Code", url: "https://github.com/francescoshox/simple-endpoint-reward-finetuning" }
+  bibtex: |
+    @misc{passaro2026simpleendpointrewardfinetuning,
+      title={Simple Endpoint Reward Finetuning},
+      author={Romeo Passaro and Francesco M. Ruscio and Ishan Nath and Jeongjae Lee and Michael M. Bronstein and Avishek Joey Bose and Alexander Tong},
+      year={2026},
+      eprint={2611.36026},
+      archivePrefix={arXiv},
+      primaryClass={cs.LG},
+      url={https://arxiv.org/abs/2611.36026},
+    }
+
+- id: nfm
+  title: "Normalizing Flow Maps"
+  authors: ["Francesco M. Ruscio*", "Timothy James Hitge*", "Fred Zhangzhi Peng", "Danyal Rehman", "Zander W. Blasingame", "Nicholas M. Boffi", "Michael M. Bronstein", "Alexander Tong", "Avishek Joey Bose"]
+  venue: "NeurIPS 2026 STODY"
+  venue_detail: "Workshop on AI for Stochastic Dynamics"
+  year: 2026
+  tag: "Oral"
+  highlight: true
+  highlight_order: 1
+  media:
+    type: image
+    src: "media/nfm-consistency.gif"
+    alt: "Animation: pointwise consistency of normalizing flow maps, followed by distributional consistency."
+  tldr: ""
+  links:
+    - { name: "arXiv", url: "https://arxiv.org/abs/2610.22711" }
+    - { name: "Blog", url: "https://the-bose-lab.github.io/normalizing-flow-maps/" }
+    - { name: "Code", url: "https://github.com/francescoshox/NormalizingFlowMaps" }
+  bibtex: |
+    @misc{ruscio2026normalizingflowmaps,
+      title={Normalizing Flow Maps},
+      author={Francesco M. Ruscio and Timothy James Hitge and Fred Zhangzhi Peng and Danyal Rehman and Zander W. Blasingame and Nicholas M. Boffi and Michael M. Bronstein and Alexander Tong and Avishek Joey Bose},
+      year={2026},
+      eprint={2610.22711},
+      archivePrefix={arXiv},
+      primaryClass={cs.LG},
+      url={https://arxiv.org/abs/2610.22711},
+    }
+
+- id: lpfm
+  title: "Low-Pass Flow Matching"
+  authors: ["Francesco M. Ruscio", "T. Konstantin Rusch"]
+  venue: "ICLR 2026 DeLTa"
+  venue_detail: "Workshop"
+  year: 2026
+  tag: "Poster"
+  highlight: false
+  tldr: ""
+  links:
+    - { name: "arXiv", url: "https://arxiv.org/abs/2606.02177" }
+  bibtex: |
+    @misc{ruscio2026lowpassflowmatching,
+      title={Low-Pass Flow Matching},
+      author={Francesco M. Ruscio and T. Konstantin Rusch},
+      year={2026},
+      eprint={2606.02177},
+      archivePrefix={arXiv},
+      primaryClass={cs.LG},
+      url={https://arxiv.org/abs/2606.02177},
+    }

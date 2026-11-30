@@ -1,0 +1,12 @@
+{{ define "main" }}
+<header class="phead cvhead">
+  <div>
+    <h1>{{ .Title }}</h1>
+    <p>{{ .Description }}</p>
+  </div>
+  <a class="btn" href="{{ "/cv.pdf" | relURL }}" download>Download PDF</a>
+</header>
+<object class="cvframe" data="{{ "/cv.pdf" | relURL }}#view=FitH" type="application/pdf" aria-label="CV (PDF)">
+  <p>Your browser can't show the PDF here. <a href="{{ "/cv.pdf" | relURL }}">Open the CV</a>.</p>
+</object>
+{{ end }}

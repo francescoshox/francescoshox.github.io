@@ -1,0 +1,9 @@
+# Talks, newest first. Fields: date, title, event, kind (Talk | Oral | Lecture | Poster), links (optional).
+
+- date: "Dec 2026"
+  title: "Normalizing Flow Maps"
+  event: "NeurIPS 2026, Workshop on AI for Stochastic Dynamics (STODY)"
+  kind: "Oral"
+  links:
+    - { name: "Paper", url: "https://arxiv.org/abs/2610.22711" }
+    - { name: "Blog", url: "https://the-bose-lab.github.io/normalizing-flow-maps/" }

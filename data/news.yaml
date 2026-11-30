@@ -1,0 +1,22 @@
+# News, newest first. Text is Markdown.
+# featured: <publication id> turns the item into the highlighted entry at the top of the "Latest" box.
+# The "Latest" box shows the featured item plus the 3 newest other items; the full list is on the homepage below Research highlights.
+
+- date: "Nov 2026"
+  text: "**Simple Endpoint Reward Finetuning** is on [arXiv](https://arxiv.org/abs/2611.36026)."
+
+- date: "Oct 2026"
+  text: "**Normalizing Flow Maps** is an **oral** at the NeurIPS 2026 STODY workshop."
+  featured: nfm
+
+- date: "Oct 2026"
+  text: "**Normalizing Flow Maps** is on [arXiv](https://arxiv.org/abs/2610.22711)."
+
+- date: "Jun 2026"
+  text: "**Low-Pass Flow Matching** is on [arXiv](https://arxiv.org/abs/2606.02177), after a poster at the ICLR 2026 DeLTa workshop."
+
+- date: "Feb 2026"
+  text: "Started my PhD at **AITHYRA** and **Imperial College London**, supervised by Michael Bronstein and Joey Bose."
+
+- date: "Sep 2025"
+  text: "Joined the **Max Planck Institute for Intelligent Systems** and **ELLIS Institute Tübingen** as a research intern with Konstantin Rusch."

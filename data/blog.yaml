@@ -1,0 +1,6 @@
+# Posts hosted elsewhere, listed on the Blog page together with posts in content/blog/.
+- date: "2026-10-15"
+  title: "Normalizing Flow Maps"
+  summary: "Exactly invertible few-step generators with exact likelihoods, explained on the Bose Lab blog."
+  url: "https://the-bose-lab.github.io/normalizing-flow-maps/"
+  where: "the Bose Lab blog"

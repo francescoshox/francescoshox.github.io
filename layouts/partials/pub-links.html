@@ -1,0 +1,15 @@
+{{/* Link row for a publication, with a BibTeX toggle when a citation is available. */}}
+<div class="plinks">
+  {{- range .links }}
+    <a href="{{ .url }}"{{ if strings.HasPrefix .url "http" }} target="_blank" rel="noopener"{{ end }}>{{ .name }}</a>
+  {{- end }}
+  {{- with .bibtex }}
+    <details class="bib">
+      <summary>BibTeX</summary>
+      <div class="bibbox">
+        <pre><code>{{ strings.TrimSpace . }}</code></pre>
+        <button type="button" class="copy" data-copy>Copy</button>
+      </div>
+    </details>
+  {{- end }}
+</div>

@@ -1,0 +1,89 @@
+{{ define "main" }}
+{{ $pubs := hugo.Data.publications }}
+{{ $news := hugo.Data.news }}
+{{ $dev := hugo.IsServer }}
+
+<section class="hero">
+  <div class="id">
+    <div class="who">
+      {{ with resources.Get site.Params.photo }}
+        {{ $img := .Fill "288x288 Center q85" }}
+        <img class="photo" src="{{ $img.RelPermalink }}" width="144" height="144" alt="{{ site.Params.name }}">
+      {{ end }}
+      <h1>{{ site.Params.nameLine1 }}<br>{{ site.Params.nameLine2 }}</h1>
+    </div>
+    <p class="role">{{ site.Params.role }}</p>
+    {{ if trim .Plain " \n" }}
+      <div class="bio">{{ .Content }}</div>
+    {{ else }}
+      {{ if $dev }}<p class="bio todo">[Bio: two or three sentences, written by you in content/_index.md. Hidden on the live site while empty.]</p>{{ end }}
+    {{ end }}
+    <div class="icons">
+      {{ range site.Params.links }}
+        <a href="{{ .url | relURL }}"{{ if strings.HasPrefix .url "http" }} target="_blank" rel="noopener"{{ end }} aria-label="{{ .name }}" title="{{ .name }}">{{ partial "icon.html" .icon }}</a>
+      {{ end }}
+    </div>
+  </div>
+
+  <aside class="latest" aria-labelledby="latest-h">
+    <div class="lhead"><h2 id="latest-h">Latest</h2><a href="#news">All news →</a></div>
+    {{ $featured := first 1 (where $news "featured" "!=" nil) }}
+    {{ range $featured }}
+      {{ $pid := .featured }}
+      {{ range where $pubs "id" $pid }}
+        {{ $url := (index .links 0).url }}
+        <a class="feat" href="{{ $url }}" target="_blank" rel="noopener">
+          <span class="thumb">
+            {{ if eq .media.type "image" }}<img src="{{ .media.src | relURL }}" alt="" loading="lazy">{{ end }}
+          </span>
+          <span class="ft">
+            {{ partial "badge.html" .tag }}
+            <b>{{ .title }}</b>
+            <span class="fs">{{ .venue }} →</span>
+          </span>
+        </a>
+      {{ end }}
+    {{ end }}
+    <ul class="nlist">
+      {{ range first 3 (where $news "featured" "==" nil) }}
+        <li><time>{{ .date }}</time><span>{{ .text | markdownify }}</span></li>
+      {{ end }}
+    </ul>
+  </aside>
+</section>
+
+<section class="sec" aria-labelledby="hl-h">
+  <div class="shead"><h2 id="hl-h">Research highlights</h2><a href="{{ "/publications/" | relURL }}">All publications →</a></div>
+  {{ range sort (where $pubs "highlight" true) "highlight_order" }}
+    <article class="hl">
+      <div class="fig">
+        {{ if eq .media.type "image" }}
+          <img src="{{ .media.src | relURL }}" alt="{{ .media.alt }}" loading="lazy">
+        {{ else if eq .media.type "serf" }}
+          {{ partial "serf-figure.html" . }}
+        {{ end }}
+      </div>
+      <div class="body">
+        <h3><a href="{{ (index .links 0).url }}" target="_blank" rel="noopener">{{ .title }}</a></h3>
+        {{ partial "authors.html" . }}
+        {{ with .tldr }}<p class="tldr">{{ . }}</p>{{ else }}{{ if $dev }}<p class="tldr todo">[One-line takeaway: tldr in data/publications.yaml.]</p>{{ end }}{{ end }}
+        {{ partial "pub-links.html" . }}
+      </div>
+      <div class="meta">
+        <span class="venue">{{ .venue }}</span>
+        {{ with .venue_detail }}<span class="vdetail">{{ . }}</span>{{ end }}
+        {{ partial "badge.html" .tag }}
+      </div>
+    </article>
+  {{ end }}
+</section>
+
+<section class="sec" id="news" aria-labelledby="news-h">
+  <div class="shead"><h2 id="news-h">News</h2></div>
+  <ul class="newsall">
+    {{ range $news }}
+      <li><time>{{ .date }}</time><span>{{ .text | markdownify }}</span></li>
+    {{ end }}
+  </ul>
+</section>
+{{ end }}

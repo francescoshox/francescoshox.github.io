@@ -1,0 +1,30 @@
+{{ define "main" }}
+<header class="phead">
+  <h1>{{ .Title }}</h1>
+  <p>{{ .Description }} Also on <a href="https://scholar.google.com/citations?user=NBbAV3EAAAAJ" target="_blank" rel="noopener">Google Scholar</a>.</p>
+</header>
+{{ $dev := hugo.IsServer }}
+{{ $years := slice }}
+{{ range hugo.Data.publications }}{{ $years = $years | append .year }}{{ end }}
+{{ range ($years | uniq) }}
+  {{ $y := . }}
+  <section class="yr">
+    <h2>{{ $y }}</h2>
+    {{ range where hugo.Data.publications "year" $y }}
+      <article class="pub">
+        <div class="body">
+          <h3><a href="{{ (index .links 0).url }}" target="_blank" rel="noopener">{{ .title }}</a></h3>
+          {{ partial "authors.html" . }}
+          {{ with .tldr }}<p class="tldr">{{ . }}</p>{{ end }}
+          {{ partial "pub-links.html" . }}
+        </div>
+        <div class="meta">
+          <span class="venue">{{ .venue }}</span>
+          {{ with .venue_detail }}<span class="vdetail">{{ . }}</span>{{ end }}
+          {{ partial "badge.html" .tag }}
+        </div>
+      </article>
+    {{ end }}
+  </section>
+{{ end }}
+{{ end }}
