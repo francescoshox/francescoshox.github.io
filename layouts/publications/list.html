@@ -16,7 +16,7 @@
         <div class="body">
           <h3><a href="{{ (index .links 0).url }}" target="_blank" rel="noopener">{{ .title }}</a></h3>
           {{ partial "authors.html" . }}
-          {{ with .tldr }}<p class="tldr">{{ . }}</p>{{ end }}
+          {{ with .tldr }}<p class="tldr">{{ . }}</p>{{ else }}{{ if $dev }}<p class="tldr todo">[One-line takeaway: tldr in data/publications.yaml.]</p>{{ end }}{{ end }}
           {{ partial "pub-links.html" . }}
         </div>
         <div class="meta">

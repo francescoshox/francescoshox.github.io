@@ -3,7 +3,7 @@
 # - tag: Oral | Spotlight | Poster | Preprint (Oral and Spotlight get the highlighted badge).
 # - highlight: true shows the paper in "Research highlights" on the homepage (order = highlight_order).
 # - media: the figure shown next to the paper. type: image (src) or serf (the animated SERF figure).
-# - tldr: one-line takeaway (drafts below: edit them freely). Leave empty to hide it.
+# - tldr: one-line takeaway, written by you. Empty = hidden on the live site (a placeholder shows only under `hugo server`).
 
 - id: serf
   title: "Simple Endpoint Reward Finetuning"
@@ -16,7 +16,7 @@
   media:
     type: serf
     alt: "SERF samples a clean image, takes the reward gradient there, then re-noises the sample and regresses the velocity towards the reference velocity shifted by the reward gradient."
-  tldr: "Reward fine-tuning without backpropagating through sampling: re-noise each generated sample and regress the velocity towards the reference velocity plus the endpoint reward gradient."
+  tldr: ""
   links:
     - { name: "arXiv", url: "https://arxiv.org/abs/2611.36026" }
     - { name: "Code", url: "https://github.com/francescoshox/simple-endpoint-reward-finetuning" }
@@ -45,7 +45,7 @@
     thumb: "media/nfm-molecule.webp"
     thumb_alt: "Alanine dipeptide vibrating during molecular dynamics."
     alt: "Animation: pointwise consistency of normalizing flow maps, followed by distributional consistency."
-  tldr: "Exactly invertible flow maps: few-step generation with exact likelihoods, trained through pointwise and distributional consistency."
+  tldr: ""
   links:
     - { name: "arXiv", url: "https://arxiv.org/abs/2610.22711" }
     - { name: "Blog", url: "https://the-bose-lab.github.io/normalizing-flow-maps/" }
@@ -72,7 +72,7 @@
     type: image
     src: "media/lpfm-fig1.png"
     alt: "Training images and their radially averaged power spectral density for CIFAR-10, SOCOFing and Dead Leaves: power decays with frequency."
-  tldr: "Natural images have power that decays with frequency, so start flow matching from low-pass noise: same or better samples at a much lower sampling cost with adaptive solvers."
+  tldr: ""
   links:
     - { name: "arXiv", url: "https://arxiv.org/abs/2606.02177" }
   bibtex: |
