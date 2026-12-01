@@ -16,7 +16,7 @@
   media:
     type: serf
     alt: "SERF samples a clean image, takes the reward gradient there, then re-noises the sample and regresses the velocity towards the reference velocity shifted by the reward gradient."
-  tldr: ""
+  tldr: "First-order fine-tuning methods for flow models are slow and difficult to implement. We make them fast and simple, just for you. Check it out!"
   links:
     - { name: "arXiv", url: "https://arxiv.org/abs/2611.36026" }
     - { name: "Code", url: "https://github.com/francescoshox/simple-endpoint-reward-finetuning" }
@@ -45,7 +45,7 @@
     thumb: "media/nfm-molecule.webp"
     thumb_alt: "Alanine dipeptide vibrating during molecular dynamics."
     alt: "Animation: pointwise consistency of normalizing flow maps, followed by distributional consistency."
-  tldr: ""
+  tldr: "Exactly invertible flow maps finally enable likelihood evaluation beyond sample generation."
   links:
     - { name: "arXiv", url: "https://arxiv.org/abs/2610.22711" }
     - { name: "Blog", url: "https://the-bose-lab.github.io/normalizing-flow-maps/" }
@@ -72,7 +72,7 @@
     type: image
     src: "media/lpfm-fig1.png"
     alt: "Training images and their radially averaged power spectral density for CIFAR-10, SOCOFing and Dead Leaves: power decays with frequency."
-  tldr: ""
+  tldr: "LPFM is a stochastic interpolant that follows the data's frequency structure: starting from low-pass noise, it matches sample quality at a fraction of the sampling cost."
   links:
     - { name: "arXiv", url: "https://arxiv.org/abs/2606.02177" }
   bibtex: |
