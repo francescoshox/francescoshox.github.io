@@ -15,7 +15,7 @@ disableKinds = ["taxonomy", "term"]
   [[params.links]]
     name = "Email"
     icon = "email"
-    url = "mailto:francescoruscio.research@gmail.com"
+    url = "mailto:fruscio@aithyra.at"
   [[params.links]]
     name = "Google Scholar"
     icon = "scholar"
